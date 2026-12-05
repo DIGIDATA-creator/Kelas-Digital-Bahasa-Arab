@@ -103,7 +103,7 @@ export const DistribusiKemahiranChart: React.FC<DistribusiKemahiranChartProps> =
   const maxStudents = Math.max(...chartData.map(d => d.studentCount), 10);
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-5">
+    <div className="w-full min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-5">
       
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -199,40 +199,55 @@ export const DistribusiKemahiranChart: React.FC<DistribusiKemahiranChartProps> =
       )}
 
       {/* Interactive Responsive SVG / Tailwind Chart */}
-      <div className="w-full pt-2">
+      <div className="w-full min-w-0 pt-2">
         {chartData.length === 0 ? (
           <div className="h-64 flex items-center justify-center text-slate-400 text-xs font-medium border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
             Tidak ada data siswa untuk disajikan dalam grafik.
           </div>
         ) : (
           <div className="space-y-4">
-            {/* Chart Area */}
-            <div className="h-64 flex items-end gap-3 sm:gap-6 px-2 sm:px-6 pt-6 pb-2 border-b border-slate-200 dark:border-slate-800 relative bg-slate-50/50 dark:bg-slate-950/30 rounded-xl">
-              {/* Horizontal Grid lines */}
-              <div className="absolute inset-x-0 top-6 bottom-8 flex flex-col justify-between pointer-events-none opacity-40">
-                <div className="border-b border-slate-200 dark:border-slate-800 w-full" />
-                <div className="border-b border-slate-200 dark:border-slate-800 w-full" />
-                <div className="border-b border-slate-200 dark:border-slate-800 w-full" />
-              </div>
+            {/* Scrollable Chart Area Wrapper (prevents page-wide horizontal blowout when many classes exist) */}
+            <div className="w-full overflow-x-auto rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30">
+              <div
+                className={`h-72 flex items-end gap-3 sm:gap-5 px-4 sm:px-6 pt-10 pb-3 border-b border-slate-200 dark:border-slate-800 relative ${
+                  chartData.length > 6 ? 'w-max min-w-full' : 'w-full'
+                }`}
+              >
+                {/* Horizontal Grid lines */}
+                <div className="absolute inset-x-0 top-10 bottom-10 flex flex-col justify-between pointer-events-none opacity-40">
+                  <div className="border-b border-slate-200 dark:border-slate-800 w-full" />
+                  <div className="border-b border-slate-200 dark:border-slate-800 w-full" />
+                  <div className="border-b border-slate-200 dark:border-slate-800 w-full" />
+                </div>
 
-              {chartData.map((item, idx) => {
-                const scoreHeightPct = Math.min(100, Math.max(8, (item.avgScore / maxScore) * 100));
-                const xpHeightPct = Math.min(100, Math.max(8, (item.avgXP / maxXP) * 100));
-                const isHovered = hoveredIndex === idx;
+                {chartData.map((item, idx) => {
+                  const scoreHeightPct = Math.min(100, Math.max(8, (item.avgScore / maxScore) * 100));
+                  const xpHeightPct = Math.min(100, Math.max(8, (item.avgXP / maxXP) * 100));
+                  const isHovered = hoveredIndex === idx;
 
-                return (
-                  <div
-                    key={idx}
-                    className="flex-1 flex flex-col items-center h-full justify-end relative group cursor-pointer"
-                    onMouseEnter={() => setHoveredIndex(idx)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                  >
-                    {/* Tooltip on Hover */}
-                    {isHovered && (
-                      <div className="absolute bottom-full mb-3 z-30 bg-slate-900 text-white text-xs p-3 rounded-xl shadow-xl min-w-[180px] pointer-events-none animate-fadeIn border border-slate-700">
-                        <div className="font-bold border-b border-slate-700 pb-1 mb-1.5 text-slate-200">
-                          {item.schoolName} ({item.className})
-                        </div>
+                  return (
+                    <div
+                      key={idx}
+                      className={`${
+                        chartData.length > 6 ? 'w-20 sm:w-24 shrink-0' : 'flex-1 min-w-[68px]'
+                      } flex flex-col items-center h-full justify-end relative group cursor-pointer`}
+                      onMouseEnter={() => setHoveredIndex(idx)}
+                      onMouseLeave={() => setHoveredIndex(null)}
+                    >
+                      {/* Tooltip on Hover */}
+                      {isHovered && (
+                        <div
+                          className={`absolute top-0 z-30 bg-slate-900 text-white text-xs p-3 rounded-xl shadow-xl min-w-[180px] pointer-events-none animate-fadeIn border border-slate-700 ${
+                            idx === 0
+                              ? 'left-0'
+                              : idx === chartData.length - 1
+                              ? 'right-0'
+                              : 'left-1/2 -translate-x-1/2'
+                          }`}
+                        >
+                          <div className="font-bold border-b border-slate-700 pb-1 mb-1.5 text-slate-200">
+                            {item.schoolName} ({item.className})
+                          </div>
                         <div className="space-y-1 text-[11px]">
                           <div className="flex justify-between">
                             <span className="text-slate-400">Total Siswa:</span>
@@ -329,12 +344,13 @@ export const DistribusiKemahiranChart: React.FC<DistribusiKemahiranChartProps> =
                     )}
 
                     {/* Label */}
-                    <div className="mt-2 text-[10px] sm:text-xs font-semibold text-slate-600 dark:text-slate-400 text-center truncate max-w-full">
+                    <div className="mt-2 text-[10px] sm:text-xs font-semibold text-slate-600 dark:text-slate-400 text-center truncate w-full">
                       {item.label}
                     </div>
                   </div>
                 );
               })}
+              </div>
             </div>
 
             {/* Legend */}

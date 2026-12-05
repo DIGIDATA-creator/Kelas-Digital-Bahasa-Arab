@@ -121,7 +121,7 @@ export const GuruDashboard: React.FC<GuruDashboardProps> = ({
   const mahfudzotCount = materiList.filter(m => m.category === 'mahfudzot').length;
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       
       {/* Welcome Banner */}
       <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-emerald-700/50">

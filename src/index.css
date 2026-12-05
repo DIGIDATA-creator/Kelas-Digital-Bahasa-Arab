@@ -16,6 +16,12 @@
   }
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 /* Dark mode theme overrides for maximum comfort */
 .dark {
   color-scheme: dark;

@@ -476,7 +476,7 @@ export default function App() {
   const currentStudent = students.find(s => s.id === currentStudentId) || students[0];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans flex flex-col selection:bg-emerald-200 transition-colors duration-200">
+    <div className="min-h-screen w-full overflow-x-clip bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans flex flex-col selection:bg-emerald-200 transition-colors duration-200">
       
       {/* Top Header Navigation */}
       <Navbar
@@ -498,7 +498,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <main className="flex-1 max-w-7xl w-full min-w-0 mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         
         {/* If NOT LOGGED IN -> Show Strict Protected Login Screen */}
         {!userSession ? (
@@ -515,6 +515,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.995 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
+              className="w-full min-w-0"
             >
               {/* ================= GURU / ADMIN MODULE ================= */}
               {currentRole === 'guru' && (
