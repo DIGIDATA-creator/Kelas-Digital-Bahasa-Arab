@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Role, Student } from '../types';
 import { UserSession, storageService, SyncStatusInfo } from '../services/storage';
 import { NotificationDropdown } from './common/NotificationDropdown';
+import { PWAInstallButton } from './common/PWAInstallButton';
 import {
   GraduationCap,
   Shield,
@@ -262,6 +263,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
             )}
             
+            {/* In-App PWA Install Button */}
+            <PWAInstallButton variant="navbar" />
+
             {/* Cloud & IndexedDB Sync Status Indicator Badge */}
             {userSession && (
               <button

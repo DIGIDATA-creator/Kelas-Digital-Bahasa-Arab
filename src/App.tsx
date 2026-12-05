@@ -19,6 +19,7 @@ import { GuruProfile } from './components/guru/GuruProfile';
 // Siswa Components
 import { SiswaDashboard } from './components/siswa/SiswaDashboard';
 import { ToastItem } from './components/common/ToastNotification';
+import { OfflineIndicator } from './components/common/OfflineIndicator';
 import { LmsTourModal } from './components/siswa/LmsTourModal';
 import { GlossaryModal } from './components/common/GlossaryModal';
 import { MateriSiswaView } from './components/siswa/MateriSiswaView';
@@ -699,6 +700,9 @@ export default function App() {
           <span className="font-arabic text-sm text-emerald-800 dark:text-emerald-400">تَعَلَّمِ العَرَبِيَّةَ بِسُهُولَةٍ</span>
         </div>
       </footer>
+
+      {/* Offline Mode Indicator */}
+      <OfflineIndicator />
 
     </div>
   );

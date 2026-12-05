@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGradMask" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="55%" stop-color="#0d9488" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+    <linearGradient id="accentGradMask" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed solid/gradient background for Android maskable cropping -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bgGradMask)" />
+
+  <!-- Centered icon scaled down ~72% inside safe-zone margin (14% padding each side) -->
+  <g transform="translate(72, 72) scale(0.71875)">
+    <rect x="136" y="136" width="240" height="240" rx="28" transform="rotate(45 256 256)" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.16" stroke-width="4" />
+    <path
+      d="M 294 146
+         C 242 132, 194 166, 198 208
+         C 201 236, 232 246, 266 238
+         C 282 234, 294 226, 304 218
+         L 318 238
+         C 290 256, 236 276, 206 312
+         C 178 346, 184 388, 222 406
+         C 264 426, 326 410, 358 370
+         L 336 346
+         C 308 376, 264 384, 238 370
+         C 218 358, 218 332, 236 312
+         C 262 284, 308 264, 340 246
+         L 322 212
+         C 298 220, 262 224, 242 214
+         C 228 206, 230 184, 252 174
+         C 272 164, 294 170, 306 180
+         Z"
+      fill="#ffffff"
+    />
+    <circle cx="372" cy="134" r="22" fill="url(#accentGradMask)" />
+    <circle cx="382" cy="128" r="16" fill="#0b8677" />
+  </g>
+</svg>

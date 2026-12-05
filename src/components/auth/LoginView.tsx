@@ -4,6 +4,7 @@ import { Role, Student, TingkatType } from '../../types';
 import { storageService, UserSession } from '../../services/storage';
 import { PendaftaranSiswaForm } from './PendaftaranSiswaForm';
 import { GoogleAccountModal } from './GoogleAccountModal';
+import { PWAInstallButton } from '../common/PWAInstallButton';
 import { signInWithGoogle, registerUser, loginUser, logoutUser } from '../../lib/firebase';
 import { auth } from '../../firebase/config';
 import {
@@ -540,6 +541,10 @@ export const LoginView: React.FC<LoginViewProps> = ({
             
             <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-400/10 border border-amber-400/30 rounded-full text-amber-300 text-xs font-semibold mt-1">
               <Lock size={12} className="text-amber-400" /> Mode Akses Terproteksi Guru & Siswa
+            </div>
+
+            <div className="mt-3">
+              <PWAInstallButton variant="login" />
             </div>
           </div>
         </div>
